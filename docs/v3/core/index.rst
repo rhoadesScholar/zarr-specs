@@ -6,7 +6,7 @@ Zarr core specification
 =======================
 
 Version:
-    3.2
+    3.2.dev
 Specification URI:
     https://zarr-specs.readthedocs.io/en/latest/v3/core/
 
@@ -536,7 +536,7 @@ names; of ``shape`` and ``bounds``, exactly one must be present:
     equivalent to ``bounds`` with every entry of ``inclusive_min`` 0 and
     ``exclusive_max`` equal to ``shape``.
     Writers choosing a form SHOULD use ``shape`` when that is the case,
-    because implementations of earlier versions of this specification do
+    because implementations of this specification preceding 3.2 do
     not read ``bounds``, and SHOULD keep whichever form a stored document
     has when updating it, unless the new extent no longer starts at 0.
     The number of dimensions is the length of ``inclusive_min``;

@@ -47,7 +47,7 @@ Where the bounds of the array along a dimension do not fall on chunk
 boundaries, the grid overhangs the edge of the array space: the first
 chunk along that dimension may begin before the first element, and the
 last may end after the last element. Positions of such a chunk outside
-the bounds of the array are not elements of the array, and writers SHOULD
+the bounds of the array are not elements of the array, and writers MUST
 store the fill value in them.
 
 Along a dimension with bounds [`start`, `stop`) (the array's ``inclusive_min``

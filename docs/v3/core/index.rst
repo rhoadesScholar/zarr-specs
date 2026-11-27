@@ -480,7 +480,7 @@ Mandatory
 ^^^^^^^^^
 
 This document must contain a single object with the following
-names; of ``shape`` and ``bounds``, exactly one must be present:
+names; of ``shape`` and ``bounds``, exactly one MUST be present:
 
 .. _array-metadata-zarr-format:
 
@@ -515,9 +515,11 @@ names; of ``shape`` and ``bounds``, exactly one must be present:
 ``bounds``
 """"""""""
 
-    An object with two members, ``inclusive_min`` and ``exclusive_max``,
-    each an array of integers with one entry per dimension of the Zarr
-    array. The two arrays must have the same length, and
+    If present, the ``bounds`` member gives the coordinates of the elements
+    of the array along each dimension, and the chunk grid is defined on
+    these coordinates. It is an object with two members, ``inclusive_min``
+    and ``exclusive_max``, each an array of integers with one entry per
+    dimension of the Zarr array. The two arrays MUST have the same length, and
     ``inclusive_min[i] <= exclusive_max[i]`` for every dimension ``i``.
     Writing ``start`` and ``stop`` for the entries along a dimension, the
     elements along that dimension have the coordinates ``start`` through
@@ -532,11 +534,11 @@ names; of ``shape`` and ``bounds``, exactly one must be present:
     representable as signed 64-bit integers, and MUST be chosen so that
     the length of every dimension is as well.
 
-    Exactly one of ``shape`` and ``bounds`` must be present. ``shape`` is
+    Exactly one of ``shape`` and ``bounds`` MUST be present. ``shape`` is
     equivalent to ``bounds`` with every entry of ``inclusive_min`` 0 and
     ``exclusive_max`` equal to ``shape``.
     Writers choosing a form SHOULD use ``shape`` when that is the case,
-    because implementations of this specification preceding 3.2 do
+    because implementations of versions of this specification before 3.2 do
     not read ``bounds``, and SHOULD keep whichever form a stored document
     has when updating it, unless the new extent no longer starts at 0.
     The number of dimensions is the length of ``inclusive_min``;

@@ -517,7 +517,11 @@ names; of ``shape`` and ``bounds``, exactly one MUST be present:
 
     If present, the ``bounds`` member gives the coordinates of the elements
     of the array along each dimension, and the chunk grid is defined on
-    these coordinates. It is an object with two members, ``inclusive_min``
+    these coordinates. Whether an implementation presents these coordinates
+    to its users or numbers the elements from 0 (or from 1) in its own
+    indexing interface is outside this specification; ``bounds`` requires
+    only that the chunk grid and the stored elements be read in these
+    coordinates. It is an object with two members, ``inclusive_min``
     and ``exclusive_max``, each an array of integers with one entry per
     dimension of the Zarr array. The two arrays MUST have the same length, and
     ``inclusive_min[i] <= exclusive_max[i]`` for every dimension ``i``.
